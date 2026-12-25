@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function PmPage() {
   return (
-    <div className="w-full max-w-2xl mx-auto px-4 pb-16">
+    <div className="w-full max-w-2xl mx-auto">
       <PmClient />
     </div>
   );

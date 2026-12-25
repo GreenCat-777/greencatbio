@@ -41,17 +41,17 @@ export default function ResetPasswordClient() {
   }
 
   const css = `
-    .rp-wrap { font-family:monospace; color:#0ed145; }
-    .rp-box { border:2px solid #0ed145; border-radius:12px; padding:2rem 2.5rem; background:rgba(0,0,0,0.5); box-shadow:0 0 30px rgba(14,209,69,0.3); text-align:center; }
-    .rp-prompt { font-size:0.85rem; opacity:0.5; margin:0 0 8px; letter-spacing:0.08em; }
+    .rp-wrap { font-family:inherit; color:#dbe6dd; }
+    .rp-box { border:2px solid #0ed145; border-radius:12px; padding:2rem 2.5rem; background:rgba(0,0,0,0.5); text-align:center; }
+    .rp-prompt { font-size:1rem; opacity:0.75; margin:0 0 8px; }
     .rp-title { font-size:1.4rem; font-weight:bold; color:#0ed145; margin:0 0 12px; text-shadow:0 0 12px rgba(14,209,69,0.5); }
-    .rp-sub { font-size:0.88rem; color:rgba(14,209,69,0.65); line-height:1.7; margin:0 0 20px; }
-    .rp-input { width:100%; max-width:280px; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.55rem 0.8rem; color:#0ed145; font-family:monospace; font-size:0.875rem; outline:none; box-sizing:border-box; margin-bottom:0.6rem; }
-    .rp-input:focus { border-color:#0ed145; box-shadow:0 0 8px rgba(14,209,69,0.25); }
-    .rp-btn { display:inline-block; padding:10px 28px; border:2px solid #0ed145; border-radius:8px; color:#0ed145; text-decoration:none; font-family:monospace; font-size:0.9rem; font-weight:bold; letter-spacing:0.06em; transition:background 0.15s, color 0.15s; box-shadow:0 0 15px rgba(14,209,69,0.2); background:transparent; cursor:pointer; }
+    .rp-sub { font-size:1rem; color:#9fb0a3; line-height:1.7; margin:0 0 20px; }
+    .rp-input { width:100%; max-width:280px; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.55rem 0.8rem; color:#dbe6dd; font-family:inherit; font-size:1rem; outline:none; box-sizing:border-box; margin-bottom:0.6rem; }
+    .rp-input:focus { border-color:#0ed145; }
+    .rp-btn { display:inline-block; padding:10px 28px; border:2px solid #0ed145; border-radius:8px; color:#0ed145; text-decoration:none; font-family:inherit; font-size:1rem; font-weight:bold; transition:background 0.15s, color 0.15s; background:transparent; cursor:pointer; }
     .rp-btn:hover:not(:disabled) { background:#0ed145; color:black; }
     .rp-btn:disabled { opacity:0.45; cursor:not-allowed; }
-    .rp-error { color:#ff5555; font-size:0.8rem; margin:0 0 12px; }
+    .rp-error { color:#ff5555; font-size:0.925rem; margin:0 0 12px; }
   `;
 
   return (

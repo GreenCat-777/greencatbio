@@ -6,13 +6,13 @@ export const metadata = {
   openGraph: {
     title: "404 | Page Doesn't Exist",
     description: "You weren't supposed to find this… wanna play Snake?",
-    images: ["/embed-404.png"],
+    images: ["/og.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "404 | Page Doesn't Exist",
     description: "You weren't supposed to find this… wanna play Snake?",
-    images: ["/embed-404.png"],
+    images: ["/og.png"],
   },
 }
 

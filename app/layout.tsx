@@ -1,26 +1,30 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { Chakra_Petch, Geist_Mono, Literata } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import KofiWidget from "@/components/KofiWidget"
+import SiteHeader from "@/components/site-header"
 import Script from "next/script"
 import "./globals.css"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+const chakra = Chakra_Petch({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-chakra" })
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" })
+const literata = Literata({ subsets: ["latin"], variable: "--font-literata" })
+
+const description = "I jailbreak Kindles and put Linux on them. Scripts, Linux ports, docs, and how to reach me."
 
 export const metadata: Metadata = {
-  title: "GreenCat777 Bio",
-  description: "All About GreenCat777, Kindle Enthusiast, Documenter, and more.",
-  generator: "v0.app",
+  metadataBase: new URL("https://www.greencat777.xyz"),
+  title: "GreenCat777 | Kindle jailbreaking and Linux ports",
+  description,
   openGraph: {
     type: "website",
     title: "GreenCat777",
-    description: "All About GreenCat777, Kindle Enthusiast, Documenter, and more.",
-    url: "https://greencat-777.github.io/",
+    description,
+    url: "/",
     images: [
       {
-        url: "/embed-final.png",
+        url: "/og.png",
         width: 1200,
         height: 630,
       },
@@ -29,8 +33,8 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "GreenCat777",
-    description: "All About GreenCat777, Kindle Enthusiast, Documenter, and more.",
-    images: ["/embed-final.png"],
+    description,
+    images: ["/og.png"],
   },
   icons: {
     icon: [
@@ -57,11 +61,10 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`font-mono antialiased bg-black text-[#0ed145] min-h-screen flex items-center justify-center p-5`}
-      >
-        {children}
+    <html lang="en" className={`${chakra.variable} ${geistMono.variable} ${literata.variable}`}>
+      <body>
+        <SiteHeader />
+        <main>{children}</main>
         <Analytics />
         <KofiWidget />
 

@@ -18,8 +18,8 @@ function Avatar({ name }: { name: string }) {
       width: 36, height: 36, borderRadius: "50%",
       border: "2px solid #0ed145", background: "rgba(14,209,69,0.08)",
       display: "flex", alignItems: "center", justifyContent: "center",
-      fontFamily: "monospace", fontWeight: "bold", fontSize: 14,
-      color: "#0ed145", flexShrink: 0, boxShadow: "0 0 8px rgba(14,209,69,0.3)",
+      fontFamily: "inherit", fontWeight: "bold", fontSize: 14,
+      color: "#0ed145", flexShrink: 0,
     }}>
       {name.charAt(0).toUpperCase()}
     </div>
@@ -109,44 +109,44 @@ export default function Comments() {
   }
 
   const css = `
-    .gc-comments { font-family: monospace; color: #0ed145; border: 2px solid #0ed145; border-radius: 12px; padding: 1.5rem; background: rgba(0,0,0,0.5); box-shadow: 0 0 24px rgba(14,209,69,0.25); }
+    .gc-comments { font-family:inherit; color: #dbe6dd; }
     .gc-header { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid rgba(14,209,69,0.2); }
-    .gc-dot { width: 8px; height: 8px; border-radius: 50%; background: #0ed145; box-shadow: 0 0 6px #0ed145; }
-    .gc-title { font-size: 0.95rem; font-weight: bold; letter-spacing: 0.08em; opacity: 0.9; }
-    .gc-count { margin-left: auto; font-size: 0.75rem; opacity: 0.45; }
-    .gc-pm-link { font-size: 0.78rem; color: rgba(14,209,69,0.6); text-decoration: none; border: 1px solid rgba(14,209,69,0.3); border-radius: 5px; padding: 3px 12px; transition: all 0.15s; }
+    .gc-title { font-size:clamp(1.6rem, 3.5vw, 2.25rem); line-height:1.15; font-weight:700; }
+    .gc-count { margin-left: auto; font-size: 0.925rem; opacity:0.75; }
+    .gc-pm-link { font-size: 0.925rem; color: #9fb0a3; text-decoration: none; border: 1px solid rgba(14,209,69,0.3); border-radius: 5px; padding: 3px 12px; transition: all 0.15s; }
     .gc-pm-link:hover { color: #0ed145; border-color: #0ed145; }
+    .gc-note { margin-bottom: 1.25rem; }
     .gc-form { background: rgba(14,209,69,0.03); border: 1px solid rgba(14,209,69,0.2); border-radius: 8px; padding: 1rem; margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.6rem; }
-    .gc-signed-in-row { font-size: 0.72rem; opacity: 0.5; display: flex; align-items: center; gap: 6px; }
+    .gc-signed-in-row { font-size: 0.85rem; opacity:0.75; display: flex; align-items: center; gap: 6px; }
     .gc-row { display: flex; gap: 0.6rem; align-items: center; }
-    .gc-input { flex: 1; background: transparent; border: 1px solid rgba(14,209,69,0.35); border-radius: 6px; padding: 0.45rem 0.7rem; color: #0ed145; font-family: monospace; font-size: 0.875rem; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
-    .gc-input:focus { border-color: #0ed145; box-shadow: 0 0 8px rgba(14,209,69,0.25); }
-    .gc-input::placeholder { color: rgba(14,209,69,0.35); }
+    .gc-input { flex: 1; background: transparent; border: 1px solid rgba(14,209,69,0.35); border-radius: 6px; padding: 0.45rem 0.7rem; color: #dbe6dd; font-family:inherit; font-size: 1rem; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+    .gc-input:focus { border-color: #0ed145; }
+    .gc-input::placeholder { color: #9fb0a3; }
     .gc-input:disabled { opacity: 0.6; cursor: not-allowed; }
-    .gc-textarea { width: 100%; background: transparent; border: 1px solid rgba(14,209,69,0.35); border-radius: 6px; padding: 0.5rem 0.7rem; color: #0ed145; font-family: monospace; font-size: 0.875rem; outline: none; resize: vertical; min-height: 80px; box-sizing: border-box; transition: border-color 0.15s, box-shadow 0.15s; }
-    .gc-textarea:focus { border-color: #0ed145; box-shadow: 0 0 8px rgba(14,209,69,0.25); }
-    .gc-textarea::placeholder { color: rgba(14,209,69,0.35); }
-    .gc-char { font-size: 0.7rem; opacity: 0.35; text-align: right; margin-top: -4px; }
+    .gc-textarea { width: 100%; background: transparent; border: 1px solid rgba(14,209,69,0.35); border-radius: 6px; padding: 0.5rem 0.7rem; color: #dbe6dd; font-family:inherit; font-size: 1rem; outline: none; resize: vertical; min-height: 80px; box-sizing: border-box; transition: border-color 0.15s, box-shadow 0.15s; }
+    .gc-textarea:focus { border-color: #0ed145; }
+    .gc-textarea::placeholder { color: #9fb0a3; }
+    .gc-char { font-size: 0.85rem; opacity:0.75; text-align: right; margin-top: -4px; }
     .gc-footer { display: flex; align-items: center; justify-content: space-between; }
-    .gc-error { font-size: 0.78rem; color: #ff5555; }
-    .gc-success { font-size: 0.78rem; color: #0ed145; opacity: 0.7; }
-    .gc-btn { padding: 0.45rem 1.4rem; border: 2px solid #0ed145; border-radius: 6px; background: transparent; color: #0ed145; font-family: monospace; font-size: 0.875rem; font-weight: bold; cursor: pointer; letter-spacing: 0.05em; transition: background 0.15s, color 0.15s; }
+    .gc-error { font-size: 0.925rem; color: #ff5555; }
+    .gc-success { font-size: 0.925rem; color: #0ed145; opacity: 0.7; }
+    .gc-btn { padding: 0.45rem 1.4rem; border: 2px solid #0ed145; border-radius: 6px; background: transparent; color: #0ed145; font-family:inherit; font-size: 1rem; font-weight: bold; cursor: pointer; transition: background 0.15s, color 0.15s; }
     .gc-btn:hover:not(:disabled) { background: #0ed145; color: black; }
     .gc-btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .gc-list { display: flex; flex-direction: column; gap: 0.75rem; }
-    .gc-empty { opacity: 0.4; font-size: 0.85rem; text-align: center; padding: 1.5rem 0; }
+    .gc-empty { opacity:0.75; font-size: 1rem; text-align: center; padding: 1.5rem 0; }
     .gc-item { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0.75rem; border: 1px solid rgba(14,209,69,0.15); border-radius: 8px; background: rgba(14,209,69,0.02); transition: border-color 0.15s; }
     .gc-item:hover { border-color: rgba(14,209,69,0.3); }
     .gc-item-body { flex: 1; min-width: 0; }
     .gc-meta { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.3rem; }
-    .gc-uname { font-weight: bold; font-size: 0.85rem; }
-    .gc-verified-badge { font-size: 0.62rem; padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(14,209,69,0.5); color: rgba(14,209,69,0.7); font-weight: bold; }
-    .gc-delete-btn { margin-left: auto; background: transparent; border: none; color: rgba(255,85,85,0.5); cursor: pointer; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; transition: all 0.15s; }
+    .gc-uname { font-weight: bold; font-size: 1rem; }
+    .gc-verified-badge { font-size: 0.85rem; padding: 1px 6px; border-radius: 4px; border: 1px solid rgba(14,209,69,0.5); color: #9fb0a3; font-weight: bold; }
+    .gc-delete-btn { margin-left: auto; background: transparent; border: none; color: rgba(255,85,85,0.5); cursor: pointer; font-size: 0.925rem; padding: 2px 6px; border-radius: 4px; transition: all 0.15s; }
     .gc-delete-btn:hover:not(:disabled) { color: #ff5555; background: rgba(255,85,85,0.1); }
     .gc-delete-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .gc-time { font-size: 0.7rem; opacity: 0.4; }
-    .gc-body { font-size: 0.875rem; line-height: 1.55; opacity: 0.88; white-space: pre-wrap; word-break: break-word; margin: 0; }
-    .gc-hint { font-size: 0.7rem; opacity: 0.3; }
+    .gc-time { font-size: 0.85rem; opacity:0.75; }
+    .gc-body { font-size: 1rem; line-height: 1.55; opacity: 0.88; white-space: pre-wrap; word-break: break-word; margin: 0; }
+    .gc-hint { font-size: 0.85rem; opacity:0.75; }
   `;
 
   return (
@@ -155,13 +155,16 @@ export default function Comments() {
       <div className="gc-comments">
         {/* Header */}
         <div className="gc-header">
-          <span className="gc-dot" />
-          <span className="gc-title">// COMMENTS</span>
+          <h2 className="gc-title">Comments</h2>
           <span className="gc-count">
             {fetching ? "..." : `${comments.length} post${comments.length !== 1 ? "s" : ""}`}
           </span>
           <a href="/pm" className="gc-pm-link">✉ PM</a>
         </div>
+
+        <p className="gc-note">
+          These are public. For Kindle help, ask in the server linked at the top of this page instead.
+        </p>
 
         {/* Form */}
         <div className="gc-form">

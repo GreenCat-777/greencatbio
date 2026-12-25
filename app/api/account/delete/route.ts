@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createServerSupabase } from "@/lib/supabase-server";
+import { isVerified } from "@/lib/verified-user";
 
 export async function POST(req: Request) {
   const authHeader = req.headers.get("authorization");
@@ -14,7 +15,9 @@ export async function POST(req: Request) {
 
   // Fully remove everything tied to this account before removing the auth user.
   await supabase.from("comments").delete().eq("user_id", user.id);
-  await supabase.from("vouches").delete().eq("email", user.email.toLowerCase());
+  if (await isVerified(supabase, user.id)) {
+    await supabase.from("vouches").delete().eq("email", user.email.toLowerCase());
+  }
   // messages + profiles rows cascade-delete automatically when the auth user is removed.
 
   const { error } = await supabase.auth.admin.deleteUser(user.id);

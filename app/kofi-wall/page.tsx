@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function KofiWallPage() {
   return (
-    <div className="w-full max-w-4xl mx-auto px-4 pb-16 space-y-10">
+    <div className="w-full max-w-4xl mx-auto space-y-10">
       <KofiWallClient />
     </div>
   );

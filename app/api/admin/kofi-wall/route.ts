@@ -1,12 +1,7 @@
 import { NextResponse } from "next/server";
 import { createServerSupabase } from "@/lib/supabase-server";
+import { isAdmin } from "@/lib/admin-auth";
 import { uploadKofiAvatar } from "@/lib/kofi-wall-avatar";
-
-function isAuthed(req: Request): boolean {
-  const cookieHeader = req.headers.get("cookie") || "";
-  const match = cookieHeader.match(/admin_session=([^;]+)/);
-  return match?.[1] === process.env.ADMIN_SECRET;
-}
 
 function isValidUrl(value: string) {
   try {
@@ -18,7 +13,7 @@ function isValidUrl(value: string) {
 }
 
 export async function GET(req: Request) {
-  if (!isAuthed(req)) {
+  if (!isAdmin(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -35,7 +30,7 @@ export async function GET(req: Request) {
 
 // Admin adding an entry directly — auto-approved, no email needed.
 export async function POST(req: Request) {
-  if (!isAuthed(req)) {
+  if (!isAdmin(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -72,7 +67,7 @@ export async function POST(req: Request) {
 }
 
 export async function PATCH(req: Request) {
-  if (!isAuthed(req)) {
+  if (!isAdmin(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -112,7 +107,7 @@ export async function PATCH(req: Request) {
 }
 
 export async function DELETE(req: Request) {
-  if (!isAuthed(req)) {
+  if (!isAdmin(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

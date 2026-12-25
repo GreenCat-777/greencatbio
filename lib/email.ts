@@ -1,6 +1,11 @@
 const RESEND_API_KEY = process.env.RESEND_API_KEY!;
 const FROM = "vouches@greencat777.xyz";
 
+// Everything a visitor typed goes through this before it's put in an email.
+function escapeHtml(text: string) {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
 export async function sendEmail({
   to,
   subject,
@@ -54,12 +59,12 @@ export function buildConfirmationEmail({
         </tr>
         <tr>
           <td style="padding:28px 36px;">
-            <p style="color:rgba(14,209,69,0.85);font-size:14px;line-height:1.7;margin:0 0 20px;">Hey <strong style="color:#0ed145;">${name}</strong>,</p>
+            <p style="color:rgba(14,209,69,0.85);font-size:14px;line-height:1.7;margin:0 0 20px;">Hey <strong style="color:#0ed145;">${escapeHtml(name)}</strong>,</p>
             <p style="color:rgba(14,209,69,0.7);font-size:14px;line-height:1.7;margin:0 0 24px;">You submitted a vouch on <strong style="color:#0ed145;">greencat777.xyz</strong>. Click the button below to confirm it's really you.</p>
 
             <div style="background:rgba(14,209,69,0.05);border:1px solid rgba(14,209,69,0.2);border-radius:8px;padding:16px 20px;margin:0 0 28px;">
               <p style="margin:0 0 6px;font-size:11px;color:rgba(14,209,69,0.4);letter-spacing:0.08em;">// YOUR VOUCH</p>
-              <p style="margin:0;color:rgba(14,209,69,0.8);font-size:13px;line-height:1.6;white-space:pre-wrap;">${body.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+              <p style="margin:0;color:rgba(14,209,69,0.8);font-size:13px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(body)}</p>
             </div>
 
             <table cellpadding="0" cellspacing="0"><tr><td>
@@ -132,7 +137,7 @@ export function buildAccessEmail({
         </tr>
         <tr>
           <td style="padding:28px 36px;">
-            <p style="color:rgba(14,209,69,0.85);font-size:14px;line-height:1.7;margin:0 0 20px;">Hey <strong style="color:#0ed145;">${name}</strong>,</p>
+            <p style="color:rgba(14,209,69,0.85);font-size:14px;line-height:1.7;margin:0 0 20px;">Hey <strong style="color:#0ed145;">${escapeHtml(name)}</strong>,</p>
             <p style="color:rgba(14,209,69,0.7);font-size:14px;line-height:1.7;margin:0 0 24px;">${copy.body}</p>
 
             <table cellpadding="0" cellspacing="0"><tr><td>
@@ -252,13 +257,13 @@ export function buildKofiSubmissionEmail({
         </tr>
         <tr>
           <td style="padding:28px 36px;">
-            <p style="color:rgba(14,209,69,0.85);font-size:14px;line-height:1.7;margin:0 0 8px;"><span style="color:rgba(14,209,69,0.5);">from:</span> <strong style="color:#0ed145;">${name}</strong></p>
-            <p style="color:rgba(14,209,69,0.85);font-size:14px;line-height:1.7;margin:0 0 8px;"><span style="color:rgba(14,209,69,0.5);">ko-fi:</span> ${kofiUrl}</p>
+            <p style="color:rgba(14,209,69,0.85);font-size:14px;line-height:1.7;margin:0 0 8px;"><span style="color:rgba(14,209,69,0.5);">from:</span> <strong style="color:#0ed145;">${escapeHtml(name)}</strong></p>
+            <p style="color:rgba(14,209,69,0.85);font-size:14px;line-height:1.7;margin:0 0 8px;"><span style="color:rgba(14,209,69,0.5);">ko-fi:</span> ${escapeHtml(kofiUrl)}</p>
             <p style="color:rgba(14,209,69,0.5);font-size:12px;margin:0 0 20px;">entry id: ${entryId}</p>
 
             <div style="background:rgba(14,209,69,0.05);border:1px solid rgba(14,209,69,0.2);border-radius:8px;padding:16px 20px;margin:0 0 28px;">
               <p style="margin:0 0 6px;font-size:11px;color:rgba(14,209,69,0.4);letter-spacing:0.08em;">// DESCRIPTION</p>
-              <p style="margin:0;color:rgba(14,209,69,0.8);font-size:13px;line-height:1.6;white-space:pre-wrap;">${description.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+              <p style="margin:0;color:rgba(14,209,69,0.8);font-size:13px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(description)}</p>
             </div>
 
             <table cellpadding="0" cellspacing="0"><tr><td>
@@ -307,12 +312,12 @@ export function buildAdminNotificationEmail({
         </tr>
         <tr>
           <td style="padding:28px 36px;">
-            <p style="color:rgba(14,209,69,0.85);font-size:14px;line-height:1.7;margin:0 0 8px;"><span style="color:rgba(14,209,69,0.5);">from:</span> <strong style="color:#0ed145;">${name}</strong></p>
+            <p style="color:rgba(14,209,69,0.85);font-size:14px;line-height:1.7;margin:0 0 8px;"><span style="color:rgba(14,209,69,0.5);">from:</span> <strong style="color:#0ed145;">${escapeHtml(name)}</strong></p>
             <p style="color:rgba(14,209,69,0.5);font-size:12px;margin:0 0 20px;">vouch id: ${vouchId}</p>
 
             <div style="background:rgba(14,209,69,0.05);border:1px solid rgba(14,209,69,0.2);border-radius:8px;padding:16px 20px;margin:0 0 28px;">
               <p style="margin:0 0 6px;font-size:11px;color:rgba(14,209,69,0.4);letter-spacing:0.08em;">// VOUCH BODY</p>
-              <p style="margin:0;color:rgba(14,209,69,0.8);font-size:13px;line-height:1.6;white-space:pre-wrap;">${body.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
+              <p style="margin:0;color:rgba(14,209,69,0.8);font-size:13px;line-height:1.6;white-space:pre-wrap;">${escapeHtml(body)}</p>
             </div>
 
             <table cellpadding="0" cellspacing="0"><tr><td>

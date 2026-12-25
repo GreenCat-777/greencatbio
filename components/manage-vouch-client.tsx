@@ -119,15 +119,15 @@ export default function ManageVouchClient() {
   }
 
   const css = `
-    .mv-wrap { font-family:monospace; color:#0ed145; }
-    .mv-box { border:2px solid #0ed145; border-radius:12px; padding:2rem 2.5rem; background:rgba(0,0,0,0.5); box-shadow:0 0 30px rgba(14,209,69,0.3); max-width:480px; margin:0 auto; }
-    .mv-prompt { font-size:0.85rem; opacity:0.5; margin:0 0 8px; letter-spacing:0.08em; text-align:center; }
+    .mv-wrap { font-family:inherit; color:#dbe6dd; }
+    .mv-box { border:2px solid #0ed145; border-radius:12px; padding:2rem 2.5rem; background:rgba(0,0,0,0.5); max-width:480px; margin:0 auto; }
+    .mv-prompt { font-size:1rem; opacity:0.75; margin:0 0 8px; text-align:center; }
     .mv-title { font-size:1.4rem; font-weight:bold; color:#0ed145; margin:0 0 12px; text-shadow:0 0 12px rgba(14,209,69,0.5); text-align:center; }
-    .mv-sub { font-size:0.88rem; color:rgba(14,209,69,0.65); line-height:1.7; margin:0 0 20px; text-align:center; }
+    .mv-sub { font-size:1rem; color:#9fb0a3; line-height:1.7; margin:0 0 20px; text-align:center; }
     .mv-error { color:#ff5555; }
     .mv-spinner { width:32px; height:32px; border:2px solid rgba(14,209,69,0.2); border-top-color:#0ed145; border-radius:50%; animation:mv-spin 0.8s linear infinite; margin:0 auto 20px; }
     @keyframes mv-spin { to { transform:rotate(360deg); } }
-    .mv-btn { display:inline-block; padding:10px 24px; border:2px solid #0ed145; border-radius:8px; color:#0ed145; text-decoration:none; font-family:monospace; font-size:0.85rem; font-weight:bold; letter-spacing:0.05em; transition:background 0.15s, color 0.15s; box-shadow:0 0 15px rgba(14,209,69,0.2); background:transparent; cursor:pointer; }
+    .mv-btn { display:inline-block; padding:10px 24px; border:2px solid #0ed145; border-radius:8px; color:#0ed145; text-decoration:none; font-family:inherit; font-size:1rem; font-weight:bold; transition:background 0.15s, color 0.15s; background:transparent; cursor:pointer; }
     .mv-btn:hover:not(:disabled) { background:#0ed145; color:black; }
     .mv-btn:disabled { opacity:0.45; cursor:not-allowed; }
     .mv-btn-danger { border-color:#ff5555; color:#ff5555; box-shadow:none; }
@@ -135,13 +135,13 @@ export default function ManageVouchClient() {
     .mv-actions { display:flex; gap:0.6rem; justify-content:center; flex-wrap:wrap; margin-top:0.75rem; }
     .mv-data-box { text-align:left; background:rgba(14,209,69,0.05); border:1px solid rgba(14,209,69,0.2); border-radius:8px; padding:1rem 1.25rem; margin:0 0 20px; }
     .mv-data-row { margin-bottom:12px; }
-    .mv-data-label { font-size:0.68rem; opacity:0.4; letter-spacing:0.08em; margin:0 0 4px; }
-    .mv-data-val { font-size:0.85rem; line-height:1.6; word-break:break-word; white-space:pre-wrap; margin:0; }
-    .mv-input { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#0ed145; font-family:monospace; font-size:0.875rem; outline:none; box-sizing:border-box; margin-bottom:0.6rem; }
-    .mv-input:focus { border-color:#0ed145; box-shadow:0 0 8px rgba(14,209,69,0.25); }
-    .mv-textarea { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#0ed145; font-family:monospace; font-size:0.875rem; outline:none; resize:vertical; min-height:90px; box-sizing:border-box; margin-bottom:0.4rem; }
-    .mv-textarea:focus { border-color:#0ed145; box-shadow:0 0 8px rgba(14,209,69,0.25); }
-    .mv-char { font-size:0.7rem; opacity:0.35; text-align:right; margin:0 0 0.75rem; }
+    .mv-data-label { font-size:0.85rem; opacity:0.75; margin:0 0 4px; }
+    .mv-data-val { font-size:1rem; line-height:1.6; word-break:break-word; white-space:pre-wrap; margin:0; }
+    .mv-input { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#dbe6dd; font-family:inherit; font-size:1rem; outline:none; box-sizing:border-box; margin-bottom:0.6rem; }
+    .mv-input:focus { border-color:#0ed145; }
+    .mv-textarea { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#dbe6dd; font-family:inherit; font-size:1rem; outline:none; resize:vertical; min-height:90px; box-sizing:border-box; margin-bottom:0.4rem; }
+    .mv-textarea:focus { border-color:#0ed145; }
+    .mv-char { font-size:0.85rem; opacity:0.75; text-align:right; margin:0 0 0.75rem; }
     .mv-checkbox-row { display:flex; align-items:center; gap:0.5rem; margin-bottom:0.5rem; }
   `;
 
@@ -185,31 +185,31 @@ export default function ManageVouchClient() {
               <p className="mv-sub">Here's everything stored for your vouch. This link has now been used up.</p>
               <div className="mv-data-box">
                 <div className="mv-data-row">
-                  <p className="mv-data-label">// NAME</p>
+                  <p className="mv-data-label">Name</p>
                   <p className="mv-data-val">{vouch.name}</p>
                 </div>
                 <div className="mv-data-row">
-                  <p className="mv-data-label">// EMAIL</p>
+                  <p className="mv-data-label">Email</p>
                   <p className="mv-data-val">{vouch.email}</p>
                 </div>
                 <div className="mv-data-row">
-                  <p className="mv-data-label">// VOUCH TEXT</p>
+                  <p className="mv-data-label">Vouch text</p>
                   <p className="mv-data-val">{vouch.body}</p>
                 </div>
                 <div className="mv-data-row">
-                  <p className="mv-data-label">// STATUS</p>
+                  <p className="mv-data-label">Status</p>
                   <p className="mv-data-val">
                     {vouch.user_confirmed ? "✓ Confirmed" : "Unconfirmed"} · {vouch.admin_approved ? "Live on site" : "Pending review"}
                   </p>
                 </div>
                 {vouch.admin_note && (
                   <div className="mv-data-row">
-                    <p className="mv-data-label">// NOTE FROM GREENCAT</p>
+                    <p className="mv-data-label">Note from GreenCat</p>
                     <p className="mv-data-val">{vouch.admin_note}</p>
                   </div>
                 )}
                 <div className="mv-data-row" style={{ marginBottom: 0 }}>
-                  <p className="mv-data-label">// SUBMITTED</p>
+                  <p className="mv-data-label">Submitted</p>
                   <p className="mv-data-val">{new Date(vouch.created_at).toLocaleString()}</p>
                 </div>
               </div>
@@ -227,7 +227,7 @@ export default function ManageVouchClient() {
               </p>
               <div className="mv-data-box">
                 <div className="mv-data-row" style={{ marginBottom: 0 }}>
-                  <p className="mv-data-label">// VOUCH TO DELETE</p>
+                  <p className="mv-data-label">Vouch to delete</p>
                   <p className="mv-data-val"><strong>{vouch.name}</strong>: {vouch.body}</p>
                 </div>
               </div>

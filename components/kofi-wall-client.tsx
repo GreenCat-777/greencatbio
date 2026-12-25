@@ -224,68 +224,67 @@ export default function KofiWallClient() {
   }
 
   const css = `
-    .kw-wrap { font-family: monospace; color: #0ed145; }
+    .kw-wrap { font-family:inherit; color: #dbe6dd; }
     .kw-header { display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem; padding-bottom:0.75rem; border-bottom:1px solid rgba(14,209,69,0.2); flex-wrap:wrap; }
-    .kw-dot { width:8px; height:8px; border-radius:50%; background:#0ed145; box-shadow:0 0 6px #0ed145; }
-    .kw-title { font-size:0.95rem; font-weight:bold; letter-spacing:0.08em; opacity:0.9; }
-    .kw-count { margin-left:8px; font-size:0.75rem; opacity:0.45; }
-    .kw-home { margin-left:auto; font-size:0.78rem; color:rgba(14,209,69,0.6); text-decoration:none; border:1px solid rgba(14,209,69,0.3); border-radius:5px; padding:3px 12px; transition:all 0.15s; }
+    .kw-title { font-size:clamp(2rem, 5vw, 3rem); line-height:1.1; font-weight:700; color:#0ed145; }
+    .kw-count { margin-left:8px; font-size:0.925rem; opacity:0.75; }
+    .kw-home { margin-left:auto; font-size:0.925rem; color:#9fb0a3; text-decoration:none; border:1px solid rgba(14,209,69,0.3); border-radius:5px; padding:3px 12px; transition:all 0.15s; }
     .kw-home:hover { color:#0ed145; border-color:#0ed145; }
-    .kw-intro { font-size:0.85rem; opacity:0.6; line-height:1.6; margin:0 0 1.25rem; }
-    .kw-toggle { padding:0.55rem 1.25rem; border:2px solid #0ed145; border-radius:6px; background:transparent; color:#0ed145; font-family:monospace; font-size:0.85rem; font-weight:bold; cursor:pointer; letter-spacing:0.04em; transition:background 0.15s, color 0.15s; margin-bottom:1.5rem; }
+    .kw-intro { font-size:1rem; opacity:0.75; line-height:1.6; margin:0 0 1.25rem; }
+    .kw-toggle { padding:0.55rem 1.25rem; border:2px solid #0ed145; border-radius:6px; background:transparent; color:#0ed145; font-family:inherit; font-size:1rem; font-weight:bold; cursor:pointer; transition:background 0.15s, color 0.15s; margin-bottom:1.5rem; }
     .kw-toggle:hover { background:#0ed145; color:#000; }
     .kw-form { background:rgba(14,209,69,0.03); border:1px solid rgba(14,209,69,0.2); border-radius:8px; padding:1.25rem; margin-bottom:1.75rem; display:flex; flex-direction:column; gap:0.65rem; }
-    .kw-section-label { font-size:0.75rem; opacity:0.4; letter-spacing:0.1em; margin-bottom:0.25rem; }
-    .kw-input { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#0ed145; font-family:monospace; font-size:0.875rem; outline:none; box-sizing:border-box; transition:border-color 0.15s, box-shadow 0.15s; }
-    .kw-input:focus { border-color:#0ed145; box-shadow:0 0 8px rgba(14,209,69,0.25); }
-    .kw-input::placeholder { color:rgba(14,209,69,0.35); }
-    .kw-textarea { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#0ed145; font-family:monospace; font-size:0.875rem; outline:none; resize:vertical; min-height:80px; box-sizing:border-box; }
-    .kw-textarea:focus { border-color:#0ed145; box-shadow:0 0 8px rgba(14,209,69,0.25); }
-    .kw-textarea::placeholder { color:rgba(14,209,69,0.35); }
-    .kw-char { font-size:0.7rem; opacity:0.35; text-align:right; margin-top:-4px; }
-    .kw-hint { font-size:0.7rem; opacity:0.35; }
+    .kw-section-label { font-size:0.925rem; opacity:0.75; margin-bottom:0.25rem; }
+    .kw-input { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#dbe6dd; font-family:inherit; font-size:1rem; outline:none; box-sizing:border-box; transition:border-color 0.15s, box-shadow 0.15s; }
+    .kw-input:focus { border-color:#0ed145; }
+    .kw-input::placeholder { color:#9fb0a3; }
+    .kw-textarea { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#dbe6dd; font-family:inherit; font-size:1rem; outline:none; resize:vertical; min-height:80px; box-sizing:border-box; }
+    .kw-textarea:focus { border-color:#0ed145; }
+    .kw-textarea::placeholder { color:#9fb0a3; }
+    .kw-char { font-size:0.85rem; opacity:0.75; text-align:right; margin-top:-4px; }
+    .kw-hint { font-size:0.85rem; opacity:0.75; }
     .kw-avatar-row { display:flex; align-items:center; gap:0.85rem; }
-    .kw-avatar-preview { width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid #0ed145; box-shadow:0 0 10px rgba(14,209,69,0.3); flex-shrink:0; }
-    .kw-avatar-placeholder { width:56px; height:56px; border-radius:50%; border:2px dashed rgba(14,209,69,0.35); display:flex; align-items:center; justify-content:center; font-size:0.65rem; opacity:0.4; text-align:center; flex-shrink:0; }
-    .kw-file-btn { padding:0.4rem 1rem; border:1px solid rgba(14,209,69,0.4); border-radius:6px; background:transparent; color:rgba(14,209,69,0.8); font-family:monospace; font-size:0.78rem; cursor:pointer; transition:all 0.15s; }
+    .kw-avatar-preview { width:56px; height:56px; border-radius:50%; object-fit:cover; border:2px solid #0ed145; flex-shrink:0; }
+    .kw-avatar-placeholder { width:56px; height:56px; border-radius:50%; border:2px dashed rgba(14,209,69,0.35); display:flex; align-items:center; justify-content:center; font-size:0.85rem; opacity:0.75; text-align:center; flex-shrink:0; }
+    .kw-file-btn { padding:0.4rem 1rem; border:1px solid rgba(14,209,69,0.4); border-radius:6px; background:transparent; color:#9fb0a3; font-family:inherit; font-size:0.925rem; cursor:pointer; transition:all 0.15s; }
     .kw-file-btn:hover { border-color:#0ed145; color:#0ed145; }
     .kw-footer { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; }
-    .kw-error { font-size:0.78rem; color:#ff5555; }
-    .kw-btn { padding:0.5rem 1.5rem; border:2px solid #0ed145; border-radius:6px; background:transparent; color:#0ed145; font-family:monospace; font-size:0.875rem; font-weight:bold; cursor:pointer; letter-spacing:0.05em; transition:background 0.15s, color 0.15s; white-space:nowrap; }
+    .kw-error { font-size:0.925rem; color:#ff5555; }
+    .kw-btn { padding:0.5rem 1.5rem; border:2px solid #0ed145; border-radius:6px; background:transparent; color:#0ed145; font-family:inherit; font-size:1rem; font-weight:bold; cursor:pointer; transition:background 0.15s, color 0.15s; white-space:nowrap; }
     .kw-btn:hover:not(:disabled) { background:#0ed145; color:black; }
     .kw-btn:disabled { opacity:0.45; cursor:not-allowed; }
     .kw-success-box { background:rgba(14,209,69,0.05); border:1px solid rgba(14,209,69,0.3); border-radius:8px; padding:1.25rem 1.5rem; margin-bottom:1.75rem; }
     .kw-success-title { font-size:1rem; font-weight:bold; color:#0ed145; margin:0 0 6px; }
-    .kw-success-sub { font-size:0.82rem; color:rgba(14,209,69,0.6); margin:0; line-height:1.6; }
+    .kw-success-sub { font-size:0.925rem; color:#9fb0a3; margin:0; line-height:1.6; }
     .kw-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:1rem; }
-    .kw-empty { opacity:0.4; font-size:0.85rem; text-align:center; padding:2rem 0; grid-column:1/-1; }
+    .kw-empty { opacity:0.75; font-size:1rem; text-align:center; padding:2rem 0; grid-column:1/-1; }
     .kw-card { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:0.6rem; padding:1.5rem 1rem 1.25rem; border:1px solid rgba(14,209,69,0.2); border-radius:10px; background:rgba(14,209,69,0.02); transition:border-color 0.15s, transform 0.15s; animation:kw-fadein 0.35s ease; }
     .kw-card:hover { border-color:rgba(14,209,69,0.5); transform:translateY(-2px); }
     @keyframes kw-fadein { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
-    .kw-dots-btn { position:absolute; top:6px; right:6px; background:transparent; border:none; color:rgba(14,209,69,0.35); font-size:1.1rem; line-height:1; cursor:pointer; padding:3px 8px; border-radius:5px; transition:color 0.15s, background 0.15s; }
+    .kw-dots-btn { position:absolute; top:6px; right:6px; background:transparent; border:none; color:#9fb0a3; font-size:1.1rem; line-height:1; cursor:pointer; padding:3px 8px; border-radius:5px; transition:color 0.15s, background 0.15s; }
     .kw-dots-btn:hover { color:#0ed145; background:rgba(14,209,69,0.1); }
-    .kw-avatar-img { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid #0ed145; box-shadow:0 0 10px rgba(14,209,69,0.3); }
-    .kw-avatar-fallback { width:64px; height:64px; border-radius:50%; border:2px solid #0ed145; background:rgba(14,209,69,0.08); display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.3rem; color:#0ed145; box-shadow:0 0 10px rgba(14,209,69,0.3); }
+    .kw-avatar-img { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid #0ed145; }
+    .kw-avatar-fallback { width:64px; height:64px; border-radius:50%; border:2px solid #0ed145; background:rgba(14,209,69,0.08); display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:1.3rem; color:#0ed145; }
     .kw-card-name { font-weight:bold; font-size:0.95rem; word-break:break-word; }
 
     /* Full descriptions — no line clamp or hidden overflow */
-    .kw-card-desc { font-size:0.8rem; opacity:0.7; line-height:1.5; word-break:break-word; margin:0; }
+    .kw-card-desc { font-size:0.925rem; opacity:0.7; line-height:1.5; word-break:break-word; margin:0; }
 
-    .kw-card-btn { margin-top:auto; padding:0.45rem 1.1rem; border:2px solid #0ed145; border-radius:6px; background:transparent; color:#0ed145; font-family:monospace; font-size:0.78rem; font-weight:bold; text-decoration:none; letter-spacing:0.03em; transition:background 0.15s, color 0.15s; }
+    .kw-card-btn { margin-top:auto; padding:0.45rem 1.1rem; border:2px solid #0ed145; border-radius:6px; background:transparent; color:#0ed145; font-family:inherit; font-size:0.925rem; font-weight:bold; text-decoration:none; transition:background 0.15s, color 0.15s; }
     .kw-card-btn:hover { background:#0ed145; color:#000; }
     .kwm-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.75); display:flex; align-items:center; justify-content:center; z-index:9999; padding:1rem; }
-    .kwm-box { position:relative; font-family:monospace; color:#0ed145; border:2px solid #0ed145; border-radius:12px; padding:1.75rem; background:#0a0a0a; box-shadow:0 0 30px rgba(14,209,69,0.35); max-width:380px; width:100%; }
-    .kwm-close { position:absolute; top:10px; right:12px; background:transparent; border:none; color:rgba(14,209,69,0.5); font-size:1rem; cursor:pointer; }
+    .kwm-box { position:relative; font-family:inherit; color:#0ed145; border:2px solid #0ed145; border-radius:12px; padding:1.75rem; background:#0a0a0a; max-width:380px; width:100%; }
+    .kwm-close { position:absolute; top:10px; right:12px; background:transparent; border:none; color:#9fb0a3; font-size:1rem; cursor:pointer; }
     .kwm-close:hover { color:#0ed145; }
     .kwm-title { font-size:1.05rem; font-weight:bold; margin:0 0 6px; }
-    .kwm-sub { font-size:0.82rem; opacity:0.65; line-height:1.6; margin:0 0 18px; }
+    .kwm-sub { font-size:0.925rem; opacity:0.65; line-height:1.6; margin:0 0 18px; }
     .kwm-btns { display:flex; flex-direction:column; gap:0.5rem; }
     .kwm-btns-row { flex-direction:row; justify-content:flex-end; }
-    .kwm-btn { padding:8px 16px; border:1px solid rgba(14,209,69,0.4); border-radius:6px; background:transparent; color:#0ed145; font-family:monospace; font-size:0.82rem; cursor:pointer; text-align:left; text-decoration:none; display:inline-block; transition:all 0.15s; }
+    .kwm-btn { padding:8px 16px; border:1px solid rgba(14,209,69,0.4); border-radius:6px; background:transparent; color:#0ed145; font-family:inherit; font-size:0.925rem; cursor:pointer; text-align:left; text-decoration:none; display:inline-block; transition:all 0.15s; }
     .kwm-btn:hover { border-color:#0ed145; background:rgba(14,209,69,0.1); }
     .kwm-btn-danger { border-color:rgba(255,85,85,0.4); color:#ff5555; }
     .kwm-btn-danger:hover { border-color:#ff5555; background:rgba(255,85,85,0.1); }
-    .kwm-btn-ghost { border-color:rgba(14,209,69,0.2); color:rgba(14,209,69,0.5); text-align:center; }
+    .kwm-btn-ghost { border-color:rgba(14,209,69,0.2); color:#9fb0a3; text-align:center; }
     .kwm-btn-cta { border-color:#0ed145; background:#0ed145; color:#000; font-weight:bold; text-align:center; }
     .kwm-btn-cta:hover { background:transparent; color:#0ed145; }
     .kwm-link { color:#0ed145; text-decoration:underline; }
@@ -297,14 +296,10 @@ export default function KofiWallClient() {
 
       <div className="kw-wrap">
         <div className="kw-header">
-          <span className="kw-dot" />
-          <span className="kw-title">// KINDLE KO-FI WALL</span>
+          <h1 className="kw-title">Kindle Ko-fi wall</h1>
           <span className="kw-count">
             {fetching ? "..." : `${entries.length} ${entries.length === 1 ? "entry" : "entries"}`}
           </span>
-          <a href="/" className="kw-home">
-            ← home
-          </a>
         </div>
 
         <p className="kw-intro">
@@ -320,7 +315,7 @@ export default function KofiWallClient() {
           </div>
         ) : formOpen ? (
           <div className="kw-form">
-            <p className="kw-section-label">// ADD YOURSELF TO THE WALL</p>
+            <p className="kw-section-label">Add yourself to the wall</p>
 
             <div className="kw-avatar-row">
               {avatarPreview ? (
@@ -389,7 +384,7 @@ export default function KofiWallClient() {
                   className="kw-btn"
                   style={{
                     borderColor: "rgba(14,209,69,0.3)",
-                    color: "rgba(14,209,69,0.6)",
+                    color: "#9fb0a3",
                   }}
                   onClick={() => setFormOpen(false)}
                   disabled={loading}

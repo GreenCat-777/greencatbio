@@ -44,6 +44,7 @@ export default function SnakeGame() {
 
     const handleKeyDown = (e: KeyboardEvent) => {
       const key = e.key.toLowerCase()
+      if (key.startsWith("arrow")) e.preventDefault() // don't scroll the page while playing
       if ((key === "arrowleft" || key === "a") && directionRef.current !== "RIGHT") directionRef.current = "LEFT"
       else if ((key === "arrowup" || key === "w") && directionRef.current !== "DOWN") directionRef.current = "UP"
       else if ((key === "arrowright" || key === "d") && directionRef.current !== "LEFT") directionRef.current = "RIGHT"
@@ -144,28 +145,28 @@ export default function SnakeGame() {
     <div className="flex flex-col items-center gap-4">
       {!gameStarted ? (
         <div className="flex flex-col items-center gap-4">
-          <h2 className="text-[#0ed145] font-mono text-xl glow-text">Wanna Play Snake?</h2>
+          <h2 className="text-[#0ed145] text-xl">Wanna Play Snake?</h2>
           <button
             onClick={startGame}
-            className="px-6 py-2 rounded border border-[#0ed145] text-[#0ed145] bg-transparent font-mono text-sm button-glow hover:bg-[#0ed145]/10 transition-colors"
+            className="px-6 py-2 border border-[#0ed145] text-[#0ed145] bg-transparent text-sm hover:bg-[#0ed145]/10 transition-colors"
           >
             Start Game
           </button>
         </div>
       ) : (
         <>
-          <h2 className="text-[#0ed145] font-mono text-xl glow-text">Snake Game</h2>
-          <p className="text-[#0ed145]/80 font-mono text-sm">Score: {score}</p>
-          <canvas ref={canvasRef} width={300} height={300} className="border border-[#0ed145]/30 rounded bg-black" />
-          <p className="text-[#555] dark:text-[#d4d4d4]/60 font-mono text-xs">Use Arrow keys, WASD, or swipe to move.</p>
+          <h2 className="text-[#0ed145] text-xl">Snake Game</h2>
+          <p className="text-[#0ed145]/80 text-sm">Score: {score}</p>
+          <canvas ref={canvasRef} width={300} height={300} className="border border-[#0ed145]/50 bg-black touch-none" />
+          <p className="text-[#9fb0a3] text-xs">Use Arrow keys, WASD, or swipe to move.</p>
           {gameOver && (
             <div className="flex flex-col items-center gap-3" style={{ animation: "fadeIn 0.5s ease-out" }}>
-              <p className="text-[#0ed145] font-mono text-sm">
+              <p className="text-[#0ed145] text-sm">
                 Game Over! Final Score: {score}
               </p>
               <button
                 onClick={startGame}
-                className="px-6 py-2 rounded border border-[#0ed145] text-[#0ed145] bg-transparent font-mono text-sm button-glow hover:bg-[#0ed145]/10 transition-colors"
+                className="px-6 py-2 border border-[#0ed145] text-[#0ed145] bg-transparent text-sm hover:bg-[#0ed145]/10 transition-colors"
               >
                 Play Again
               </button>

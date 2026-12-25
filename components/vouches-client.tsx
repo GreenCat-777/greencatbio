@@ -166,8 +166,8 @@ function Avatar({ name }: { name: string }) {
       width: 38, height: 38, borderRadius: "50%",
       border: "2px solid #0ed145", background: "rgba(14,209,69,0.08)",
       display: "flex", alignItems: "center", justifyContent: "center",
-      fontFamily: "monospace", fontWeight: "bold", fontSize: 15,
-      color: "#0ed145", flexShrink: 0, boxShadow: "0 0 10px rgba(14,209,69,0.3)",
+      fontFamily: "inherit", fontWeight: "bold", fontSize: 15,
+      color: "#0ed145", flexShrink: 0,
     }}>
       {name.charAt(0).toUpperCase()}
     </div>
@@ -243,64 +243,63 @@ export default function VouchesClient() {
   }
 
   const css = `
-    .vc-wrap { font-family: monospace; color: #0ed145; }
+    .vc-wrap { font-family:inherit; color: #dbe6dd; }
     .vc-header { display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem; padding-bottom:0.75rem; border-bottom:1px solid rgba(14,209,69,0.2); }
-    .vc-dot { width:8px; height:8px; border-radius:50%; background:#0ed145; box-shadow:0 0 6px #0ed145; }
-    .vc-title { font-size:0.95rem; font-weight:bold; letter-spacing:0.08em; opacity:0.9; }
-    .vc-count { margin-left:auto; font-size:0.75rem; opacity:0.45; }
-    .vc-box { border:2px solid #0ed145; border-radius:12px; padding:1.5rem; background:rgba(0,0,0,0.5); box-shadow:0 0 24px rgba(14,209,69,0.25); }
-    .vc-section-label { font-size:0.75rem; opacity:0.4; letter-spacing:0.1em; margin-bottom:0.75rem; }
+    .vc-title { font-size:clamp(2rem, 5vw, 3rem); line-height:1.1; font-weight:700; color:#0ed145; }
+    .vc-count { margin-left:auto; font-size:0.925rem; opacity:0.75; }
+    .vc-box { }
+    .vc-section-label { font-size:0.925rem; opacity:0.75; margin-bottom:0.75rem; }
     .vc-form { background:rgba(14,209,69,0.03); border:1px solid rgba(14,209,69,0.2); border-radius:8px; padding:1.25rem; margin-bottom:1.5rem; display:flex; flex-direction:column; gap:0.65rem; }
-    .vc-input { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#0ed145; font-family:monospace; font-size:0.875rem; outline:none; box-sizing:border-box; transition:border-color 0.15s, box-shadow 0.15s; }
-    .vc-input:focus { border-color:#0ed145; box-shadow:0 0 8px rgba(14,209,69,0.25); }
-    .vc-input::placeholder { color:rgba(14,209,69,0.35); }
-    .vc-textarea { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#0ed145; font-family:monospace; font-size:0.875rem; outline:none; resize:vertical; min-height:90px; box-sizing:border-box; transition:border-color 0.15s, box-shadow 0.15s; }
-    .vc-textarea:focus { border-color:#0ed145; box-shadow:0 0 8px rgba(14,209,69,0.25); }
-    .vc-textarea::placeholder { color:rgba(14,209,69,0.35); }
-    .vc-hint { font-size:0.7rem; opacity:0.35; display:flex; align-items:center; gap:0.3rem; }
-    .vc-char { font-size:0.7rem; opacity:0.35; text-align:right; margin-top:-4px; }
+    .vc-input { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#dbe6dd; font-family:inherit; font-size:1rem; outline:none; box-sizing:border-box; transition:border-color 0.15s, box-shadow 0.15s; }
+    .vc-input:focus { border-color:#0ed145; }
+    .vc-input::placeholder { color:#9fb0a3; }
+    .vc-textarea { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#dbe6dd; font-family:inherit; font-size:1rem; outline:none; resize:vertical; min-height:90px; box-sizing:border-box; transition:border-color 0.15s, box-shadow 0.15s; }
+    .vc-textarea:focus { border-color:#0ed145; }
+    .vc-textarea::placeholder { color:#9fb0a3; }
+    .vc-hint { font-size:0.85rem; opacity:0.75; display:flex; align-items:center; gap:0.3rem; }
+    .vc-char { font-size:0.85rem; opacity:0.75; text-align:right; margin-top:-4px; }
     .vc-footer { display:flex; align-items:center; justify-content:space-between; }
-    .vc-error { font-size:0.78rem; color:#ff5555; }
-    .vc-btn { padding:0.5rem 1.5rem; border:2px solid #0ed145; border-radius:6px; background:transparent; color:#0ed145; font-family:monospace; font-size:0.875rem; font-weight:bold; cursor:pointer; letter-spacing:0.05em; transition:background 0.15s, color 0.15s; white-space:nowrap; }
+    .vc-error { font-size:0.925rem; color:#ff5555; }
+    .vc-btn { padding:0.5rem 1.5rem; border:2px solid #0ed145; border-radius:6px; background:transparent; color:#0ed145; font-family:inherit; font-size:1rem; font-weight:bold; cursor:pointer; transition:background 0.15s, color 0.15s; white-space:nowrap; }
     .vc-btn:hover:not(:disabled) { background:#0ed145; color:black; }
     .vc-btn:disabled { opacity:0.45; cursor:not-allowed; }
     .vc-success-box { background:rgba(14,209,69,0.05); border:1px solid rgba(14,209,69,0.3); border-radius:8px; padding:1.25rem 1.5rem; margin-bottom:1.5rem; }
     .vc-success-title { font-size:1rem; font-weight:bold; color:#0ed145; margin:0 0 6px; }
-    .vc-success-sub { font-size:0.82rem; color:rgba(14,209,69,0.6); margin:0; line-height:1.6; }
+    .vc-success-sub { font-size:0.925rem; color:#9fb0a3; margin:0; line-height:1.6; }
     .vc-list { display:flex; flex-direction:column; gap:0.85rem; }
-    .vc-empty { opacity:0.4; font-size:0.85rem; text-align:center; padding:2rem 0; }
+    .vc-empty { opacity:0.75; font-size:1rem; text-align:center; padding:2rem 0; }
     .vc-item { display:flex; gap:0.85rem; align-items:flex-start; padding:0.9rem 1rem; border:1px solid rgba(14,209,69,0.15); border-radius:8px; background:rgba(14,209,69,0.02); transition:border-color 0.15s; }
     .vc-item:hover { border-color:rgba(14,209,69,0.3); }
     .vc-item-body { flex:1; min-width:0; }
     .vc-meta { display:flex; align-items:baseline; gap:0.5rem; margin-bottom:0.35rem; flex-wrap:wrap; }
-    .vc-uname { font-weight:bold; font-size:0.88rem; }
-    .vc-time { font-size:0.7rem; opacity:0.4; }
-    .vc-badge { font-size:0.65rem; padding:1px 7px; border-radius:4px; font-weight:bold; letter-spacing:0.05em; }
-    .vc-badge-confirmed { border:1px solid rgba(14,209,69,0.5); color:rgba(14,209,69,0.7); }
-    .vc-badge-unconfirmed { border:1px solid rgba(14,209,69,0.2); color:rgba(14,209,69,0.35); }
-    .vc-body { font-size:0.88rem; line-height:1.6; opacity:0.88; white-space:pre-wrap; word-break:break-word; margin:0; }
-    .vc-note { font-size:0.78rem; font-style:italic; opacity:0.65; white-space:pre-wrap; word-break:break-word; margin:8px 0 0; padding-top:6px; border-top:1px dashed rgba(14,209,69,0.2); }
+    .vc-uname { font-weight:bold; font-size:1rem; }
+    .vc-time { font-size:0.85rem; opacity:0.75; }
+    .vc-badge { font-size:0.85rem; padding:1px 7px; border-radius:4px; font-weight:bold; }
+    .vc-badge-confirmed { border:1px solid rgba(14,209,69,0.5); color:#9fb0a3; }
+    .vc-badge-unconfirmed { border:1px solid rgba(14,209,69,0.2); color:#9fb0a3; }
+    .vc-body { font-size:1rem; line-height:1.6; opacity:0.88; white-space:pre-wrap; word-break:break-word; margin:0; }
+    .vc-note { font-size:0.925rem; font-style:italic; opacity:0.65; white-space:pre-wrap; word-break:break-word; margin:8px 0 0; padding-top:6px; border-top:1px dashed rgba(14,209,69,0.2); }
     .vc-divider { border:none; border-top:1px solid rgba(14,209,69,0.15); margin:1.25rem 0; }
-    .vc-hint-note { font-size:0.72rem; opacity:0.4; margin:0 0 1rem; text-align:center; }
-    .vc-dots-btn { background:transparent; border:none; color:rgba(14,209,69,0.4); font-size:1.1rem; line-height:1; cursor:pointer; padding:2px 6px; border-radius:5px; flex-shrink:0; transition:color 0.15s, background 0.15s; }
+    .vc-hint-note { font-size:0.85rem; opacity:0.75; margin:0 0 1rem; }
+    .vc-dots-btn { background:transparent; border:none; color:#9fb0a3; font-size:1.1rem; line-height:1; cursor:pointer; padding:2px 6px; border-radius:5px; flex-shrink:0; transition:color 0.15s, background 0.15s; }
     .vc-dots-btn:hover { color:#0ed145; background:rgba(14,209,69,0.1); }
     .rm-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.75); display:flex; align-items:center; justify-content:center; z-index:9999; padding:1rem; }
-    .rm-box { position:relative; font-family:monospace; color:#0ed145; border:2px solid #0ed145; border-radius:12px; padding:1.75rem; background:#0a0a0a; box-shadow:0 0 30px rgba(14,209,69,0.35); max-width:380px; width:100%; }
-    .rm-close { position:absolute; top:10px; right:12px; background:transparent; border:none; color:rgba(14,209,69,0.5); font-size:1rem; cursor:pointer; }
+    .rm-box { position:relative; font-family:inherit; color:#0ed145; border:2px solid #0ed145; border-radius:12px; padding:1.75rem; background:#0a0a0a; max-width:380px; width:100%; }
+    .rm-close { position:absolute; top:10px; right:12px; background:transparent; border:none; color:#9fb0a3; font-size:1rem; cursor:pointer; }
     .rm-close:hover { color:#0ed145; }
     .rm-title { font-size:1.05rem; font-weight:bold; margin:0 0 6px; }
-    .rm-sub { font-size:0.82rem; opacity:0.6; line-height:1.6; margin:0 0 18px; }
+    .rm-sub { font-size:0.925rem; opacity:0.75; line-height:1.6; margin:0 0 18px; }
     .rm-btns { display:flex; flex-direction:column; gap:0.5rem; }
     .rm-btns-row { flex-direction:row; justify-content:flex-end; }
-    .rm-btn { padding:8px 16px; border:1px solid rgba(14,209,69,0.4); border-radius:6px; background:transparent; color:#0ed145; font-family:monospace; font-size:0.82rem; cursor:pointer; text-align:left; transition:all 0.15s; }
+    .rm-btn { padding:8px 16px; border:1px solid rgba(14,209,69,0.4); border-radius:6px; background:transparent; color:#0ed145; font-family:inherit; font-size:0.925rem; cursor:pointer; text-align:left; transition:all 0.15s; }
     .rm-btn:hover:not(:disabled) { border-color:#0ed145; background:rgba(14,209,69,0.1); }
     .rm-btn:disabled { opacity:0.45; cursor:not-allowed; }
     .rm-btn-danger { border-color:rgba(255,85,85,0.4); color:#ff5555; }
     .rm-btn-danger:hover:not(:disabled) { border-color:#ff5555; background:rgba(255,85,85,0.1); }
-    .rm-btn-ghost { border-color:rgba(14,209,69,0.2); color:rgba(14,209,69,0.5); text-align:center; }
-    .rm-input { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#0ed145; font-family:monospace; font-size:0.85rem; outline:none; box-sizing:border-box; margin-bottom:0.5rem; }
-    .rm-input:focus { border-color:#0ed145; box-shadow:0 0 8px rgba(14,209,69,0.25); }
-    .rm-error { font-size:0.75rem; color:#ff5555; margin:0 0 10px; }
+    .rm-btn-ghost { border-color:rgba(14,209,69,0.2); color:#9fb0a3; text-align:center; }
+    .rm-input { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#dbe6dd; font-family:inherit; font-size:1rem; outline:none; box-sizing:border-box; margin-bottom:0.5rem; }
+    .rm-input:focus { border-color:#0ed145; }
+    .rm-error { font-size:0.925rem; color:#ff5555; margin:0 0 10px; }
   `;
 
   return (
@@ -310,19 +309,13 @@ export default function VouchesClient() {
         <div className="vc-box">
           {/* Header */}
           <div className="vc-header">
-            <span className="vc-dot" />
-            <span className="vc-title">// VOUCHES</span>
+            <h1 className="vc-title">Vouches</h1>
             <span className="vc-count">
               {fetching ? "..." : `${vouches.length} vouch${vouches.length !== 1 ? "es" : ""}`}
             </span>
-            <a href="/" style={{marginLeft:"auto", fontSize:"0.78rem", color:"rgba(14,209,69,0.6)", textDecoration:"none", border:"1px solid rgba(14,209,69,0.3)", borderRadius:"5px", padding:"3px 12px", transition:"all 0.15s"}}
-              onMouseOver={e => { (e.target as HTMLElement).style.color="#0ed145"; (e.target as HTMLElement).style.borderColor="#0ed145"; }}
-              onMouseOut={e => { (e.target as HTMLElement).style.color="rgba(14,209,69,0.6)"; (e.target as HTMLElement).style.borderColor="rgba(14,209,69,0.3)"; }}>
-              ← home
-            </a>
           </div>
 
-          <p className="vc-hint-note">✎ your vouch is editable — tap the ⋮ on it anytime to manage or remove it</p>
+          <p className="vc-hint-note">Left one before? Tap the ⋮ on your vouch to edit or remove it.</p>
 
           {/* Submit form or success state */}
           {submitted ? (
@@ -340,7 +333,7 @@ export default function VouchesClient() {
             </div>
           ) : (
             <div className="vc-form">
-              <p className="vc-section-label">// LEAVE A VOUCH</p>
+              <p className="vc-section-label">Leave a vouch</p>
               <input
                 className="vc-input"
                 type="text"

@@ -13,27 +13,6 @@ type Vouch = {
   created_at: string;
 };
 
-type Puzzle = {
-  question: string;
-  answer: number;
-};
-
-function generatePuzzle(): Puzzle {
-  const puzzles: Puzzle[] = [
-    { question: "What is 7 + 8?", answer: 15 },
-    { question: "What is 13 - 5?", answer: 8 },
-    { question: "What is 4 × 6?", answer: 24 },
-    { question: "What is 36 ÷ 6?", answer: 6 },
-    { question: "What is 9 + 14?", answer: 23 },
-    { question: "What is 100 - 37?", answer: 63 },
-    { question: "What is 3 × 9?", answer: 27 },
-    { question: "What is 81 ÷ 9?", answer: 9 },
-    { question: "What is 17 + 26?", answer: 43 },
-    { question: "What is 5 × 7?", answer: 35 },
-  ];
-  return puzzles[Math.floor(Math.random() * puzzles.length)];
-}
-
 function timeAgo(dateStr: string) {
   const diff = Date.now() - new Date(dateStr).getTime();
   const mins = Math.floor(diff / 60000);
@@ -47,122 +26,123 @@ function timeAgo(dateStr: string) {
 }
 
 // ── LOGIN SCREEN ───────────────────────────────────────────────
+
+// Finds the number that solves the server's challenge (see lib/admin-captcha.ts).
+async function solveChallenge(challenge: string, bits: number, cancelled: () => boolean) {
+  const encoder = new TextEncoder();
+  const BATCH = 500;
+  for (let start = 0; !cancelled(); start += BATCH) {
+    const hashes = await Promise.all(
+      Array.from({ length: BATCH }, (_, i) => crypto.subtle.digest("SHA-256", encoder.encode(`${challenge}:${start + i}`)))
+    );
+    const hit = hashes.findIndex((h) => new DataView(h).getUint32(0) >>> (32 - bits) === 0);
+    if (hit !== -1) return start + hit;
+    await new Promise((r) => setTimeout(r)); // let the page breathe
+  }
+  return null;
+}
+
 function LoginScreen({ onLogin }: { onLogin: () => void }) {
   const [password, setPassword] = useState("");
-  const [puzzleAnswer, setPuzzleAnswer] = useState("");
-  const [puzzle] = useState(generatePuzzle);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [attempts, setAttempts] = useState(4);
   const [locked, setLocked] = useState(false);
+  const [round, setRound] = useState(0); // each captcha works once, so every attempt starts a new round
+  const [solved, setSolved] = useState<{ challenge: string; solution: number } | null>(null);
+  const [checkFailed, setCheckFailed] = useState(false);
 
-  async function handleLogin() {
+  useEffect(() => {
+    let stop = false;
+    let expiry: ReturnType<typeof setTimeout>;
+    setSolved(null);
+    setCheckFailed(false);
+    (async () => {
+      const res = await fetch("/api/admin/login", { cache: "no-store" });
+      if (!res.ok) throw new Error("no challenge");
+      const { challenge, bits } = await res.json();
+      const solution = await solveChallenge(challenge, bits, () => stop);
+      if (stop || solution === null) return;
+      setSolved({ challenge, solution });
+      expiry = setTimeout(() => setRound((r) => r + 1), 8 * 60 * 1000); // renew before the server drops it
+    })().catch(() => {
+      if (!stop) setCheckFailed(true);
+    });
+    return () => {
+      stop = true;
+      clearTimeout(expiry);
+    };
+  }, [round]);
+
+  async function handleLogin(e: React.FormEvent) {
+    e.preventDefault();
+    if (!solved || loading) return;
     setError(null);
-    if (!password.trim()) return setError("Password required.");
-    if (!puzzleAnswer.trim()) return setError("Solve the puzzle first.");
+    if (!password.trim()) return setError("Enter the password.");
     setLoading(true);
-
     try {
       const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          password,
-          puzzle,
-          puzzleAnswer: Number(puzzleAnswer),
-        }),
+        body: JSON.stringify({ password, ...solved }),
       });
       const data = await res.json();
-
-      if (data.ok) {
-        onLogin();
-      } else {
-        if (data.locked) {
-          setLocked(true);
-          setError(data.error);
-        } else {
-          setAttempts(data.remaining ?? attempts - 1);
-          setError(data.error);
-        }
-      }
+      if (data.ok) return onLogin();
+      if (data.locked) setLocked(true);
+      setError(data.error);
     } catch {
-      setError("Network error.");
+      setError("Couldn't reach the server. Try again.");
     }
+    setRound((r) => r + 1);
     setLoading(false);
   }
 
   const css = `
-    .al-wrap { font-family:monospace; color:#0ed145; }
-    .al-box { border:2px solid #0ed145; border-radius:12px; padding:2rem; background:rgba(0,0,0,0.5); box-shadow:0 0 30px rgba(14,209,69,0.3); max-width:400px; margin:0 auto; }
-    .al-prompt { font-size:0.8rem; opacity:0.5; margin:0 0 6px; letter-spacing:0.08em; }
-    .al-title { font-size:1.4rem; font-weight:bold; color:#0ed145; margin:0 0 1.5rem; text-shadow:0 0 10px rgba(14,209,69,0.4); }
-    .al-label { font-size:0.75rem; opacity:0.5; letter-spacing:0.08em; margin-bottom:5px; }
-    .al-field { margin-bottom:1rem; }
-    .al-input { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.4); border-radius:6px; padding:0.5rem 0.75rem; color:#0ed145; font-family:monospace; font-size:0.9rem; outline:none; box-sizing:border-box; transition:border-color 0.15s, box-shadow 0.15s; }
-    .al-input:focus { border-color:#0ed145; box-shadow:0 0 8px rgba(14,209,69,0.25); }
-    .al-input::placeholder { color:rgba(14,209,69,0.3); }
-    .al-puzzle { background:rgba(14,209,69,0.05); border:1px solid rgba(14,209,69,0.2); border-radius:8px; padding:0.75rem 1rem; margin-bottom:1rem; }
-    .al-puzzle-q { font-size:0.85rem; color:rgba(14,209,69,0.7); margin:0 0 8px; }
-    .al-attempts { font-size:0.72rem; opacity:0.4; margin-bottom:1rem; }
-    .al-error { font-size:0.78rem; color:#ff5555; margin-bottom:0.75rem; }
-    .al-btn { width:100%; padding:0.55rem; border:2px solid #0ed145; border-radius:6px; background:transparent; color:#0ed145; font-family:monospace; font-size:0.9rem; font-weight:bold; cursor:pointer; letter-spacing:0.06em; transition:background 0.15s, color 0.15s; }
-    .al-btn:hover:not(:disabled) { background:#0ed145; color:black; }
-    .al-btn:disabled { opacity:0.45; cursor:not-allowed; }
-    .al-locked { text-align:center; padding:1rem 0; }
-    .al-lock-icon { font-size:2rem; margin-bottom:0.5rem; }
+    .al-box { max-width:24rem; margin:0 auto; }
+    .al-box h1 { font-size:2rem; font-weight:700; color:var(--green); margin:0 0 1.5rem; }
+    .al-box label { display:block; margin-bottom:0.4rem; }
+    .al-input { width:100%; background:#000; border:1px solid #4d6b56; padding:0.65rem 0.8rem; color:var(--text); font-size:1rem; box-sizing:border-box; }
+    .al-check { display:flex; align-items:center; gap:0.6rem; margin:1rem 0; color:var(--soft); }
+    .al-dot { width:0.8rem; height:0.8rem; border:2px solid var(--green); flex:none; }
+    .al-dot.done { background:var(--green); }
+    .al-check button { color:var(--green); text-decoration:underline; cursor:pointer; }
+    .al-error { color:#ff8080; margin:0 0 1rem; }
+    .al-box .btn { width:100%; cursor:pointer; }
+    .al-box .btn:disabled { opacity:0.5; cursor:not-allowed; }
   `;
 
   return (
     <>
       <style>{css}</style>
-      <div className="al-wrap">
-        <div className="al-box">
-          <p className="al-prompt">greencat777@bio:~$ sudo admin</p>
-          <h2 className="al-title">Admin Access</h2>
-
-          {locked ? (
-            <div className="al-locked">
-              <div className="al-lock-icon">🔒</div>
-              <p className="al-error">{error}</p>
+      <div className="al-box">
+        <h1>Admin login</h1>
+        {locked ? (
+          <p className="al-error" role="alert">{error}</p>
+        ) : (
+          <form onSubmit={handleLogin}>
+            <label htmlFor="admin-password">Password</label>
+            <input
+              id="admin-password"
+              className="al-input"
+              type="password"
+              autoComplete="current-password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+            <div className="al-check" role="status">
+              <span className={solved ? "al-dot done" : "al-dot"} aria-hidden="true" />
+              {checkFailed ? (
+                <span>
+                  The bot check didn&apos;t load.{" "}
+                  <button type="button" onClick={() => setRound((r) => r + 1)}>Try again</button>
+                </span>
+              ) : solved ? "You're not a bot" : "Checking you're not a bot..."}
             </div>
-          ) : (
-            <>
-              {/* Puzzle */}
-              <div className="al-puzzle">
-                <p className="al-puzzle-q">// Solve to continue: {puzzle.question}</p>
-                <input
-                  className="al-input"
-                  type="number"
-                  placeholder="answer"
-                  value={puzzleAnswer}
-                  onChange={(e) => setPuzzleAnswer(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-                />
-              </div>
-
-              {/* Password */}
-              <div className="al-field">
-                <p className="al-label">// PASSWORD</p>
-                <input
-                  className="al-input"
-                  type="password"
-                  placeholder="admin password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-                />
-              </div>
-
-              <p className="al-attempts">Attempts remaining: {attempts}/4</p>
-
-              {error && <p className="al-error">⚠ {error}</p>}
-
-              <button className="al-btn" onClick={handleLogin} disabled={loading}>
-                {loading ? "authenticating..." : "→ login"}
-              </button>
-            </>
-          )}
-        </div>
+            {error && <p className="al-error" role="alert">{error}</p>}
+            <button className="btn btn-main" type="submit" disabled={loading || !solved}>
+              {loading ? "Logging in..." : "Log in"}
+            </button>
+          </form>
+        )}
       </div>
     </>
   );

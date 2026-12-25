@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { createServerSupabase } from "@/lib/supabase-server";
+import { isVerified } from "@/lib/verified-user";
 
 async function getVerifiedEmail(req: Request, supabase: ReturnType<typeof createServerSupabase>) {
   const authHeader = req.headers.get("authorization");
   if (!authHeader?.startsWith("Bearer ")) return null;
   const { data } = await supabase.auth.getUser(authHeader.slice(7));
   if (!data?.user?.email) return null;
+  if (!(await isVerified(supabase, data.user.id))) return null;
   return data.user.email.toLowerCase();
 }
 

@@ -31,7 +31,7 @@ export async function GET(req: Request) {
 
   await supabase
     .from("profiles")
-    .update({ action_token: null, action_token_expires: null, action_type: null, pending_email: null })
+    .update({ verified: true, action_token: null, action_token_expires: null, action_type: null, pending_email: null })
     .eq("id", profile.id);
 
   return NextResponse.json({ ok: true });

@@ -320,42 +320,41 @@ export default function AccountSettingsClient() {
   }
 
   const css = `
-    .as-wrap { font-family:monospace; color:#0ed145; }
+    .as-wrap { font-family:inherit; color:#dbe6dd; }
     .as-header { display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem; padding-bottom:0.75rem; border-bottom:1px solid rgba(14,209,69,0.2); }
-    .as-dot { width:8px; height:8px; border-radius:50%; background:#0ed145; box-shadow:0 0 6px #0ed145; }
-    .as-title { font-size:0.95rem; font-weight:bold; letter-spacing:0.08em; opacity:0.9; }
+    .as-title { font-size:clamp(2rem, 5vw, 3rem); line-height:1.1; font-weight:700; color:#0ed145; }
     .as-right { margin-left:auto; display:flex; gap:0.5rem; }
-    .as-link { font-size:0.78rem; color:rgba(14,209,69,0.6); text-decoration:none; border:1px solid rgba(14,209,69,0.3); border-radius:5px; padding:3px 12px; transition:all 0.15s; background:transparent; cursor:pointer; font-family:monospace; }
+    .as-link { font-size:0.925rem; color:#9fb0a3; text-decoration:none; border:1px solid rgba(14,209,69,0.3); border-radius:5px; padding:3px 12px; transition:all 0.15s; background:transparent; cursor:pointer; font-family:inherit; }
     .as-link:hover { color:#0ed145; border-color:#0ed145; }
-    .as-section { border:2px solid #0ed145; border-radius:12px; padding:1.25rem 1.5rem; background:rgba(0,0,0,0.5); box-shadow:0 0 20px rgba(14,209,69,0.2); margin-bottom:1rem; }
-    .as-section-label { font-size:0.72rem; opacity:0.45; letter-spacing:0.08em; margin:0 0 12px; }
+    .as-section { border:2px solid #0ed145; border-radius:12px; padding:1.25rem 1.5rem; background:rgba(0,0,0,0.5); margin-bottom:1rem; }
+    .as-section-label { font-size:0.85rem; opacity:0.75; margin:0 0 12px; }
     .as-avatar-row { display:flex; align-items:center; gap:1rem; }
-    .as-avatar { width:64px; height:64px; border-radius:50%; border:2px solid #0ed145; background:rgba(14,209,69,0.08); display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:bold; overflow:hidden; box-shadow:0 0 10px rgba(14,209,69,0.3); flex-shrink:0; }
+    .as-avatar { width:64px; height:64px; border-radius:50%; border:2px solid #0ed145; background:rgba(14,209,69,0.08); display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:bold; overflow:hidden; flex-shrink:0; }
     .as-avatar img { width:100%; height:100%; object-fit:cover; }
     .as-row { display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap; }
-    .as-input { flex:1; min-width:180px; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#0ed145; font-family:monospace; font-size:0.875rem; outline:none; box-sizing:border-box; }
-    .as-input:focus { border-color:#0ed145; box-shadow:0 0 8px rgba(14,209,69,0.25); }
-    .as-textarea { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#0ed145; font-family:monospace; font-size:0.85rem; outline:none; resize:vertical; min-height:70px; box-sizing:border-box; margin:0.5rem 0; }
-    .as-btn { padding:0.5rem 1.2rem; border:2px solid #0ed145; border-radius:6px; background:transparent; color:#0ed145; font-family:monospace; font-size:0.82rem; font-weight:bold; cursor:pointer; letter-spacing:0.04em; transition:background 0.15s, color 0.15s; white-space:nowrap; }
+    .as-input { flex:1; min-width:180px; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#dbe6dd; font-family:inherit; font-size:1rem; outline:none; box-sizing:border-box; }
+    .as-input:focus { border-color:#0ed145; }
+    .as-textarea { width:100%; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#dbe6dd; font-family:inherit; font-size:1rem; outline:none; resize:vertical; min-height:70px; box-sizing:border-box; margin:0.5rem 0; }
+    .as-btn { padding:0.5rem 1.2rem; border:2px solid #0ed145; border-radius:6px; background:transparent; color:#0ed145; font-family:inherit; font-size:0.925rem; font-weight:bold; cursor:pointer; transition:background 0.15s, color 0.15s; white-space:nowrap; }
     .as-btn:hover:not(:disabled) { background:#0ed145; color:black; }
     .as-btn:disabled { opacity:0.45; cursor:not-allowed; }
     .as-btn-danger { border-color:rgba(255,85,85,0.5); color:#ff5555; }
     .as-btn-danger:hover:not(:disabled) { background:#ff5555; color:#000; }
-    .as-msg { font-size:0.78rem; margin-top:8px; }
+    .as-msg { font-size:0.925rem; margin-top:8px; }
     .as-msg-err { color:#ff5555; }
     .as-msg-ok { color:#0ed145; opacity:0.8; }
-    .as-sub { font-size:0.78rem; opacity:0.55; line-height:1.6; margin:0 0 10px; }
+    .as-sub { font-size:0.925rem; opacity:0.75; line-height:1.6; margin:0 0 10px; }
     .as-vouch-item { border:1px solid rgba(14,209,69,0.2); border-radius:8px; padding:0.85rem 1rem; margin-bottom:0.6rem; background:rgba(14,209,69,0.02); }
     .as-vouch-top { display:flex; align-items:center; gap:0.5rem; margin-bottom:6px; flex-wrap:wrap; }
-    .as-vouch-name { font-weight:bold; font-size:0.85rem; }
-    .as-badge { font-size:0.63rem; padding:1px 7px; border-radius:4px; font-weight:bold; border:1px solid; }
+    .as-vouch-name { font-weight:bold; font-size:1rem; }
+    .as-badge { font-size:0.85rem; padding:1px 7px; border-radius:4px; font-weight:bold; border:1px solid; }
     .as-badge-live { border-color:#0ed145; color:#0ed145; }
     .as-badge-pending { border-color:rgba(255,200,0,0.5); color:rgba(255,200,0,0.8); }
-    .as-vouch-body { font-size:0.82rem; opacity:0.8; line-height:1.5; white-space:pre-wrap; word-break:break-word; margin:0 0 8px; }
-    .as-empty { opacity:0.4; font-size:0.82rem; text-align:center; padding:1rem 0; }
-    .as-file-input { font-size:0.75rem; color:rgba(14,209,69,0.6); }
+    .as-vouch-body { font-size:0.925rem; opacity:0.8; line-height:1.5; white-space:pre-wrap; word-break:break-word; margin:0 0 8px; }
+    .as-empty { opacity:0.75; font-size:0.925rem; text-align:center; padding:1rem 0; }
+    .as-file-input { font-size:0.925rem; color:#9fb0a3; }
     .as-danger-section { border-color:rgba(255,85,85,0.5); box-shadow:0 0 20px rgba(255,85,85,0.12); }
-    .as-export-box { background:rgba(14,209,69,0.03); border:1px solid rgba(14,209,69,0.2); border-radius:8px; padding:0.85rem; max-height:220px; overflow-y:auto; font-size:0.72rem; white-space:pre-wrap; word-break:break-word; margin-top:10px; }
+    .as-export-box { background:rgba(14,209,69,0.03); border:1px solid rgba(14,209,69,0.2); border-radius:8px; padding:0.85rem; max-height:220px; overflow-y:auto; font-size:0.85rem; white-space:pre-wrap; word-break:break-word; margin-top:10px; }
   `;
 
   if (authState === "loading") {
@@ -386,8 +385,7 @@ export default function AccountSettingsClient() {
       <style>{css}</style>
       <div className="as-wrap">
         <div className="as-header">
-          <span className="as-dot" />
-          <span className="as-title">// ACCOUNT SETTINGS</span>
+          <h1 className="as-title">Account settings</h1>
           <div className="as-right">
             <a href="/pm" className="as-link">← messages</a>
             <button className="as-link" onClick={signOut}>sign out</button>
@@ -396,7 +394,7 @@ export default function AccountSettingsClient() {
 
         {/* Avatar */}
         <div className="as-section">
-          <p className="as-section-label">// PROFILE PICTURE (public)</p>
+          <p className="as-section-label">Profile picture (public)</p>
           <div className="as-avatar-row">
             <div className="as-avatar">
               {profile?.avatar_url ? (
@@ -422,7 +420,7 @@ export default function AccountSettingsClient() {
 
         {/* Username */}
         <div className="as-section">
-          <p className="as-section-label">// USERNAME</p>
+          <p className="as-section-label">Username</p>
           <div className="as-row">
             <input className="as-input" value={usernameInput} onChange={(e) => setUsernameInput(e.target.value)} maxLength={24} />
             <button className="as-btn" onClick={saveUsername} disabled={usernameSaving || usernameInput.trim() === profile?.username}>
@@ -434,7 +432,7 @@ export default function AccountSettingsClient() {
 
         {/* Email */}
         <div className="as-section">
-          <p className="as-section-label">// EMAIL</p>
+          <p className="as-section-label">Email</p>
           <div className="as-row">
             <input className="as-input" type="email" value={emailInput} onChange={(e) => setEmailInput(e.target.value)} />
             <button className="as-btn" onClick={saveEmail} disabled={emailSaving}>
@@ -451,7 +449,7 @@ export default function AccountSettingsClient() {
 
         {/* Password */}
         <div className="as-section">
-          <p className="as-section-label">// PASSWORD</p>
+          <p className="as-section-label">Password</p>
           <p className="as-sub">For security, password changes go through an emailed link — no old password typed here.</p>
           <button className="as-btn" onClick={sendPasswordReset} disabled={pwSending}>
             {pwSending ? "sending..." : "✉ Send Reset Link"}
@@ -461,7 +459,7 @@ export default function AccountSettingsClient() {
 
         {/* Vouches */}
         <div className="as-section">
-          <p className="as-section-label">// YOUR VOUCHES</p>
+          <p className="as-section-label">Your vouches</p>
           {vouchMsg && <p className={`as-msg ${vouchMsg.err ? "as-msg-err" : "as-msg-ok"}`} style={{ marginBottom: "10px" }}>{vouchMsg.text}</p>}
           {loadingVouches ? (
             <p className="as-empty">loading...</p>
@@ -505,7 +503,7 @@ export default function AccountSettingsClient() {
 
         {/* Data Export */}
         <div className="as-section">
-          <p className="as-section-label">// YOUR DATA</p>
+          <p className="as-section-label">Your data</p>
           <p className="as-sub">Download everything stored under this account: profile, vouches, messages, and comments.</p>
           <div className="as-row">
             <button className="as-btn" onClick={exportMyData} disabled={exporting}>
@@ -523,7 +521,7 @@ export default function AccountSettingsClient() {
 
         {/* Danger Zone */}
         <div className="as-section as-danger-section">
-          <p className="as-section-label" style={{ color: "#ff5555" }}>// DANGER ZONE</p>
+          <p className="as-section-label" style={{ color: "#ff5555" }}>Danger zone</p>
           <p className="as-sub">
             Permanently deletes your account, profile, avatar, all messages (both sides), all your comments, and all vouches tied to this email. This can&apos;t be undone.
           </p>

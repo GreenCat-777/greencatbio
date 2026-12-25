@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createServerSupabase } from "@/lib/supabase-server";
+import { isVerified } from "@/lib/verified-user";
 import {
   sendEmail,
   buildConfirmationEmail,
@@ -21,17 +22,16 @@ export async function POST(req: Request) {
 
     const supabase = createServerSupabase();
 
-    // If the request carries a valid session for a real account whose
-    // email matches, skip the email-confirmation step entirely — being
-    // logged in at all is already proof of that email, regardless of
-    // whether they've clicked the separate account-verification link.
+    // If the request comes from a verified account with the same email, skip
+    // the email-confirmation step. Unverified accounts still have to confirm,
+    // since anyone can sign up with someone else's address.
     let preConfirmed = false;
     const authHeader = req.headers.get("authorization");
     if (authHeader?.startsWith("Bearer ")) {
       const token = authHeader.slice(7);
       const { data: userData } = await supabase.auth.getUser(token);
       if (userData?.user && userData.user.email?.toLowerCase() === email.trim().toLowerCase()) {
-        preConfirmed = true;
+        preConfirmed = await isVerified(supabase, userData.user.id);
       }
     }
 

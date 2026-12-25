@@ -152,38 +152,37 @@ export default function PmClient() {
   }
 
   const css = `
-    .pm-wrap { font-family:monospace; color:#0ed145; }
-    .pm-box { border:2px solid #0ed145; border-radius:12px; padding:1.5rem; background:rgba(0,0,0,0.5); box-shadow:0 0 24px rgba(14,209,69,0.25); min-height:420px; display:flex; flex-direction:column; }
-    .pm-header { display:flex; align-items:center; gap:0.5rem; margin-bottom:1.25rem; padding-bottom:0.75rem; border-bottom:1px solid rgba(14,209,69,0.2); }
-    .pm-dot { width:8px; height:8px; border-radius:50%; background:#0ed145; box-shadow:0 0 6px #0ed145; }
-    .pm-title { font-size:0.95rem; font-weight:bold; letter-spacing:0.08em; opacity:0.9; }
+    .pm-wrap { font-family:inherit; color:#dbe6dd; }
+    .pm-box { min-height:420px; display:flex; flex-direction:column; }
+    .pm-header { display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; margin-bottom:1.25rem; padding-bottom:0.75rem; border-bottom:1px solid rgba(14,209,69,0.2); }
+    .pm-title { font-size:clamp(2rem, 5vw, 3rem); line-height:1.1; font-weight:700; color:#0ed145; }
     .pm-right { margin-left:auto; display:flex; gap:0.5rem; align-items:center; }
-    .pm-link { font-size:0.78rem; color:rgba(14,209,69,0.6); text-decoration:none; border:1px solid rgba(14,209,69,0.3); border-radius:5px; padding:3px 12px; transition:all 0.15s; background:transparent; cursor:pointer; font-family:monospace; }
+    .pm-link { font-size:0.925rem; color:#9fb0a3; text-decoration:none; border:1px solid rgba(14,209,69,0.3); border-radius:5px; padding:3px 12px; transition:all 0.15s; background:transparent; cursor:pointer; font-family:inherit; }
     .pm-link:hover { color:#0ed145; border-color:#0ed145; }
     .pm-centered { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:0.65rem; padding:2rem 1rem; }
-    .pm-sub { font-size:0.85rem; opacity:0.6; line-height:1.6; max-width:340px; }
-    .pm-input { width:100%; max-width:280px; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.55rem 0.8rem; color:#0ed145; font-family:monospace; font-size:0.875rem; outline:none; box-sizing:border-box; }
-    .pm-input:focus { border-color:#0ed145; box-shadow:0 0 8px rgba(14,209,69,0.25); }
-    .pm-btn { padding:0.5rem 1.4rem; border:2px solid #0ed145; border-radius:6px; background:transparent; color:#0ed145; font-family:monospace; font-size:0.85rem; font-weight:bold; cursor:pointer; letter-spacing:0.05em; transition:background 0.15s, color 0.15s; }
+    .pm-sub { font-size:1rem; opacity:0.75; line-height:1.6; max-width:340px; }
+    .pm-input { width:100%; max-width:280px; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.55rem 0.8rem; color:#dbe6dd; font-family:inherit; font-size:1rem; outline:none; box-sizing:border-box; }
+    .pm-input:focus { border-color:#0ed145; }
+    .pm-btn { padding:0.5rem 1.4rem; border:2px solid #0ed145; border-radius:6px; background:transparent; color:#0ed145; font-family:inherit; font-size:1rem; font-weight:bold; cursor:pointer; transition:background 0.15s, color 0.15s; }
     .pm-btn:hover:not(:disabled) { background:#0ed145; color:black; }
     .pm-btn:disabled { opacity:0.45; cursor:not-allowed; }
-    .pm-error { font-size:0.78rem; color:#ff5555; }
+    .pm-error { font-size:0.925rem; color:#ff5555; }
     .pm-tabs { display:flex; gap:0.4rem; margin-bottom:0.5rem; }
-    .pm-tab { padding:4px 14px; border:1px solid rgba(14,209,69,0.3); border-radius:5px; background:transparent; color:rgba(14,209,69,0.5); font-family:monospace; font-size:0.78rem; cursor:pointer; }
+    .pm-tab { padding:4px 14px; border:1px solid rgba(14,209,69,0.3); border-radius:5px; background:transparent; color:#9fb0a3; font-family:inherit; font-size:0.925rem; cursor:pointer; }
     .pm-tab-active { border-color:#0ed145; color:#000; background:#0ed145; }
-    .pm-forgot { font-size:0.72rem; opacity:0.45; background:transparent; border:none; color:#0ed145; cursor:pointer; text-decoration:underline; }
-    .pm-empty { opacity:0.4; font-size:0.85rem; text-align:center; padding:2rem 0; }
+    .pm-forgot { font-size:0.85rem; opacity:0.75; background:transparent; border:none; color:#0ed145; cursor:pointer; text-decoration:underline; }
+    .pm-empty { opacity:0.75; font-size:1rem; text-align:center; padding:2rem 0; }
     .pm-thread-avatar { width:34px; height:34px; border-radius:50%; border:2px solid #0ed145; background:rgba(14,209,69,0.08); display:flex; align-items:center; justify-content:center; font-weight:bold; font-size:14px; flex-shrink:0; }
     .pm-thread-header { display:flex; align-items:center; gap:0.6rem; margin-bottom:1rem; padding-bottom:0.75rem; border-bottom:1px solid rgba(14,209,69,0.2); }
-    .pm-thread-name { font-weight:bold; font-size:0.9rem; }
+    .pm-thread-name { font-weight:bold; font-size:1rem; }
     .pm-thread-body { flex:1; display:flex; flex-direction:column; gap:0.5rem; overflow-y:auto; max-height:380px; padding-right:2px; }
-    .pm-msg { max-width:75%; padding:0.5rem 0.8rem; border-radius:10px; font-size:0.85rem; line-height:1.5; word-break:break-word; white-space:pre-wrap; }
+    .pm-msg { max-width:75%; padding:0.5rem 0.8rem; border-radius:10px; font-size:1rem; line-height:1.5; word-break:break-word; white-space:pre-wrap; }
     .pm-msg-mine { align-self:flex-end; background:rgba(14,209,69,0.18); border:1px solid rgba(14,209,69,0.4); }
     .pm-msg-theirs { align-self:flex-start; background:rgba(14,209,69,0.05); border:1px solid rgba(14,209,69,0.15); }
-    .pm-msg-time { font-size:0.62rem; opacity:0.35; margin-top:3px; }
+    .pm-msg-time { font-size:0.85rem; opacity:0.75; margin-top:3px; }
     .pm-compose-row { display:flex; gap:0.5rem; margin-top:1rem; padding-top:1rem; border-top:1px solid rgba(14,209,69,0.15); }
-    .pm-compose-input { flex:1; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#0ed145; font-family:monospace; font-size:0.85rem; outline:none; resize:none; }
-    .pm-compose-input:focus { border-color:#0ed145; box-shadow:0 0 8px rgba(14,209,69,0.25); }
+    .pm-compose-input { flex:1; background:transparent; border:1px solid rgba(14,209,69,0.35); border-radius:6px; padding:0.5rem 0.75rem; color:#dbe6dd; font-family:inherit; font-size:1rem; outline:none; resize:none; }
+    .pm-compose-input:focus { border-color:#0ed145; }
   `;
 
   return (
@@ -192,8 +191,7 @@ export default function PmClient() {
       <div className="pm-wrap">
         <div className="pm-box">
           <div className="pm-header">
-            <span className="pm-dot" />
-            <span className="pm-title">// TALK WITH GREENCAT</span>
+            <h1 className="pm-title">Talk with GreenCat</h1>
             <div className="pm-right">
               {authState === "ready" && (
                 <>
@@ -201,7 +199,7 @@ export default function PmClient() {
                   <button className="pm-link" onClick={handleSignOut}>sign out</button>
                 </>
               )}
-              <a href="/social" className="pm-link">← social</a>
+              <a href="/social" className="pm-link">other contacts</a>
             </div>
           </div>
 

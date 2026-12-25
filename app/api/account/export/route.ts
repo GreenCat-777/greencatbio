@@ -28,7 +28,8 @@ export async function GET(req: Request) {
       account_created: user.created_at,
     },
     profile: profileRes.data || null,
-    vouches: vouchesRes.data || [],
+    // Only shown once the email is verified, or a stranger could sign up with it and read them.
+    vouches: profileRes.data?.verified ? vouchesRes.data || [] : [],
     messages_sent: sentRes.data || [],
     messages_received: receivedRes.data || [],
     comments: commentsRes.data || [],
