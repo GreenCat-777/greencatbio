@@ -7,7 +7,7 @@ import { supabaseBrowser as supabase } from "@/lib/supabase-browser"
 type Vouch = { id: string; name: string; body: string }
 
 // Always shown first: Kindlemodshelfguy (KindleModShelf) and MonkeyInPrivate (MIP Wiki).
-const PINNED = ["a3b8b749-eb79-40e7-93d9-0763939fae1d", "6999937c-de51-4f8e-8891-064914616074", "Zengineer"]
+const PINNED = ["a3b8b749-eb79-40e7-93d9-0763939fae1d", "6999937c-de51-4f8e-8891-064914616074", "0c686552-f872-46c9-882a-2d1cf24b9737"]
 
 // The pinned vouches, then the newest one. Only approved vouches that were confirmed by email.
 export default function HomeVouches() {
