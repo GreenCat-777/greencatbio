@@ -204,7 +204,7 @@ export const community: { name: string; href: string; text: string; archived?: b
   {
     name: "KMC",
     href: KMC_INVITE,
-    text: "I'm a Helper on the Kindle Modding Community Discord, and I helped people in other servers and personally as well.",
+    text: "I'm a Helper on the Kindle Modding Community Discord and KindleTweaks (a beta tester here as well) Discord servers and I helped people personally as well.",
   },
   {
     name: "MIP Wiki",
